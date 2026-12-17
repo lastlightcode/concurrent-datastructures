@@ -78,6 +78,33 @@ public class BasketsQueueWorkloadBenchmark {
     }
   }
 
+//  @State(Scope.Group)
+//  public static class BasketsSlackTailGroupState {
+//
+//    BasketsQueueSlackTail<Integer> queue;
+//
+//    @Setup(Level.Iteration)
+//    public void setup() {
+//      queue = new BasketsQueueSlackTail<>(
+//          MAX_RETRY_ATTEMPTS,
+//          MAX_JUMPS
+//      );
+//    }
+//  }
+
+  @State(Scope.Group)
+  public static class BasketsQueueLinkStateState {
+    BasketsQueueLinkState<Integer> queue;
+
+    @Setup(Level.Iteration)
+    public void setup() {
+      queue = new BasketsQueueLinkState<>(
+          MAX_RETRY_ATTEMPTS,
+          MAX_JUMPS
+      );
+    }
+  }
+
   @State(Scope.Group)
   public static class MichaelScottGroupState {
 
@@ -178,6 +205,72 @@ public class BasketsQueueWorkloadBenchmark {
     return dequeueOnce(state.queue, counters);
   }
 
+  // =============================================================
+  // BASKETS SLACK TAIL - BALANCED
+  // =============================================================
+
+//  @Benchmark
+//  @Group("basketsSlackTailBalanced1P1C")
+//  @GroupThreads(1)
+//  public void basketsSlackTailBalanced1P1CProducer(BasketsSlackTailGroupState state) {
+//    state.queue.enqueue(42);
+//  }
+//
+//  @Benchmark
+//  @Group("basketsSlackTailBalanced1P1C")
+//  @GroupThreads(1)
+//  public Integer basketsSlackTailBalanced1P1CConsumer(BasketsSlackTailGroupState state,
+//                                             ConsumerCounters counters) {
+//    return dequeueOnce(state.queue, counters);
+//  }
+//
+//
+//  @Benchmark
+//  @Group("basketsSlackTailBalanced2P2C")
+//  @GroupThreads(2)
+//  public void basketsSlackTailBalanced2P2CProducer(BasketsSlackTailGroupState state) {
+//    state.queue.enqueue(42);
+//  }
+//
+//  @Benchmark
+//  @Group("basketsSlackTailBalanced2P2C")
+//  @GroupThreads(2)
+//  public Integer basketsSlackTailBalanced2P2CConsumer(BasketsSlackTailGroupState state,
+//                                             ConsumerCounters counters) {
+//    return dequeueOnce(state.queue, counters);
+//  }
+//
+//
+//  @Benchmark
+//  @Group("basketsSlackTailBalanced4P4C")
+//  @GroupThreads(4)
+//  public void basketsSlackTailBalanced4P4CProducer(BasketsSlackTailGroupState state) {
+//    state.queue.enqueue(42);
+//  }
+//
+//  @Benchmark
+//  @Group("basketsSlackTailBalanced4P4C")
+//  @GroupThreads(4)
+//  public Integer basketsSlackTailBalanced4P4CConsumer(BasketsSlackTailGroupState state,
+//                                             ConsumerCounters counters) {
+//    return dequeueOnce(state.queue, counters);
+//  }
+//
+//
+//  @Benchmark
+//  @Group("basketsSlackTailBalanced8P8C")
+//  @GroupThreads(8)
+//  public void basketsSlackTailBalanced8P8CProducer(BasketsSlackTailGroupState state) {
+//    state.queue.enqueue(42);
+//  }
+//
+//  @Benchmark
+//  @Group("basketsSlackTailBalanced8P8C")
+//  @GroupThreads(8)
+//  public Integer basketsSlackTailBalanced8P8CConsumer(BasketsSlackTailGroupState state,
+//                                             ConsumerCounters counters) {
+//    return dequeueOnce(state.queue, counters);
+//  }
 
   // =============================================================
   // MICHAEL-SCOTT - BALANCED
@@ -315,6 +408,74 @@ public class BasketsQueueWorkloadBenchmark {
   }
 
 
+  // =============================================================
+  // BASKETS LINK STATE - BALANCED
+  // =============================================================
+
+  @Benchmark
+  @Group("basketsLinkStateBalanced1P1C")
+  @GroupThreads(1)
+  public void basketsLinkStatBalanced1P1CProducer(BasketsQueueLinkStateState state) {
+    state.queue.enqueue(42);
+  }
+
+  @Benchmark
+  @Group("basketsLinkStateBalanced1P1C")
+  @GroupThreads(1)
+  public Integer basketsLinkStateBalanced1P1CConsumer(BasketsQueueLinkStateState state,
+                                                      ConsumerCounters counters) {
+    return dequeueOnce(state.queue, counters);
+  }
+
+
+  @Benchmark
+  @Group("basketsLinkStateBalanced2P2C")
+  @GroupThreads(2)
+  public void basketsLinkStateBalanced2P2CProducer(BasketsQueueLinkStateState state) {
+    state.queue.enqueue(42);
+  }
+
+  @Benchmark
+  @Group("basketsLinkStateBalanced2P2C")
+  @GroupThreads(2)
+  public Integer basketsLinkStateBalanced2P2CConsumer(BasketsQueueLinkStateState state,
+                                                      ConsumerCounters counters) {
+    return dequeueOnce(state.queue, counters);
+  }
+
+
+  @Benchmark
+  @Group("basketsLinkStateBalanced4P4C")
+  @GroupThreads(4)
+  public void basketsLinkStateBalanced4P4CProducer(BasketsQueueLinkStateState state) {
+    state.queue.enqueue(42);
+  }
+
+  @Benchmark
+  @Group("basketsLinkStateBalanced4P4C")
+  @GroupThreads(4)
+  public Integer basketsLinkStateBalanced4P4CConsumer(BasketsQueueLinkStateState state,
+                                                      ConsumerCounters counters) {
+    return dequeueOnce(state.queue, counters);
+  }
+
+
+  @Benchmark
+  @Group("basketsLinkStateBalanced8P8C")
+  @GroupThreads(8)
+  public void basketsLinkStateBalanced8P8CProducer(BasketsQueueLinkStateState state) {
+    state.queue.enqueue(42);
+  }
+
+  @Benchmark
+  @Group("basketsLinkStateBalanced8P8C")
+  @GroupThreads(8)
+  public Integer basketsLinkStateBalanced8P8CConsumer(BasketsQueueLinkStateState state,
+                                                      ConsumerCounters counters) {
+    return dequeueOnce(state.queue, counters);
+  }
+
+
   /*
    * -------------------------------------------------------------
    * PRODUCER HEAVY
@@ -375,6 +536,57 @@ public class BasketsQueueWorkloadBenchmark {
                                                    ConsumerCounters counters) {
     return dequeueOnce(state.queue, counters);
   }
+
+  // =============================================================
+  // BASKETS SLACK TAIL - PRODUCER HEAVY
+  // =============================================================
+
+//  @Benchmark
+//  @Group("basketsSlackTailProducerHeavy4P1C")
+//  @GroupThreads(4)
+//  public void basketsSlackTailProducerHeavy4P1CProducer(BasketsSlackTailGroupState state) {
+//    state.queue.enqueue(42);
+//  }
+//
+//  @Benchmark
+//  @Group("basketsSlackTailProducerHeavy4P1C")
+//  @GroupThreads(1)
+//  public Integer basketsSlackTailProducerHeavy4P1CConsumer(BasketsSlackTailGroupState state,
+//                                                  ConsumerCounters counters) {
+//    return dequeueOnce(state.queue, counters);
+//  }
+//
+//
+//  @Benchmark
+//  @Group("basketsSlackTailProducerHeavy8P1C")
+//  @GroupThreads(8)
+//  public void basketsSlackTailProducerHeavy8P1CProducer(BasketsSlackTailGroupState state) {
+//    state.queue.enqueue(42);
+//  }
+//
+//  @Benchmark
+//  @Group("basketsSlackTailProducerHeavy8P1C")
+//  @GroupThreads(1)
+//  public Integer basketsSlackTailProducerHeavy8P1CConsumer(BasketsSlackTailGroupState state,
+//                                                  ConsumerCounters counters) {
+//    return dequeueOnce(state.queue, counters);
+//  }
+//
+//
+//  @Benchmark
+//  @Group("basketsSlackTailProducerHeavy16P1C")
+//  @GroupThreads(16)
+//  public void basketsSlackTailProducerHeavy16P1CProducer(BasketsSlackTailGroupState state) {
+//    state.queue.enqueue(42);
+//  }
+//
+//  @Benchmark
+//  @Group("basketsSlackTailProducerHeavy16P1C")
+//  @GroupThreads(1)
+//  public Integer basketsSlackTailProducerHeavy16P1CConsumer(BasketsSlackTailGroupState state,
+//                                                   ConsumerCounters counters) {
+//    return dequeueOnce(state.queue, counters);
+//  }
 
 
   // =============================================================
@@ -480,6 +692,57 @@ public class BasketsQueueWorkloadBenchmark {
     return pollOnce(state.queue, counters);
   }
 
+  // =============================================================
+  // BASKETS LINK STATE - PRODUCER HEAVY
+  // =============================================================
+
+  @Benchmark
+  @Group("basketsLinkStateProducerHeavy4P1C")
+  @GroupThreads(4)
+  public void basketsLinkStateProducerHeavy4P1CProducer(BasketsQueueLinkStateState state) {
+    state.queue.enqueue(42);
+  }
+
+  @Benchmark
+  @Group("basketsLinkStateProducerHeavy4P1C")
+  @GroupThreads(1)
+  public Integer basketsLinkStateProducerHeavy4P1CConsumer(BasketsQueueLinkStateState state,
+                                                           ConsumerCounters counters) {
+    return dequeueOnce(state.queue, counters);
+  }
+
+
+  @Benchmark
+  @Group("basketsLinkStateProducerHeavy8P1C")
+  @GroupThreads(8)
+  public void basketsLinkStateProducerHeavy8P1CProducer(BasketsQueueLinkStateState state) {
+    state.queue.enqueue(42);
+  }
+
+  @Benchmark
+  @Group("basketsLinkStateProducerHeavy8P1C")
+  @GroupThreads(1)
+  public Integer basketsLinkStateProducerHeavy8P1CConsumer(BasketsQueueLinkStateState state,
+                                                           ConsumerCounters counters) {
+    return dequeueOnce(state.queue, counters);
+  }
+
+
+  @Benchmark
+  @Group("basketsLinkStateProducerHeavy16P1C")
+  @GroupThreads(16)
+  public void basketsLinkStateProducerHeavy16P1CProducer(BasketsQueueLinkStateState state) {
+    state.queue.enqueue(42);
+  }
+
+  @Benchmark
+  @Group("basketsLinkStateProducerHeavy16P1C")
+  @GroupThreads(1)
+  public Integer basketsLinkStateProducerHeavy16P1CConsumer(BasketsQueueLinkStateState state,
+                                                            ConsumerCounters counters) {
+    return dequeueOnce(state.queue, counters);
+  }
+
 
   /*
    * -------------------------------------------------------------
@@ -547,6 +810,57 @@ public class BasketsQueueWorkloadBenchmark {
                                                    ConsumerCounters counters) {
     return dequeueOnce(state.queue, counters);
   }
+
+  // =============================================================
+  // BASKETS SLACK TAIL - CONSUMER HEAVY
+  // =============================================================
+
+//  @Benchmark
+//  @Group("basketsSlackTailConsumerHeavy1P4C")
+//  @GroupThreads(1)
+//  public void basketsSlackTailConsumerHeavy1P4CProducer(BasketsSlackTailGroupState state) {
+//    state.queue.enqueue(42);
+//  }
+//
+//  @Benchmark
+//  @Group("basketsSlackTailConsumerHeavy1P4C")
+//  @GroupThreads(4)
+//  public Integer basketsSlackTailConsumerHeavy1P4CConsumer(BasketsSlackTailGroupState state,
+//                                                  ConsumerCounters counters) {
+//    return dequeueOnce(state.queue, counters);
+//  }
+//
+//
+//  @Benchmark
+//  @Group("basketsSlackTailConsumerHeavy1P8C")
+//  @GroupThreads(1)
+//  public void basketsSlackTailConsumerHeavy1P8CProducer(BasketsSlackTailGroupState state) {
+//    state.queue.enqueue(42);
+//  }
+//
+//  @Benchmark
+//  @Group("basketsSlackTailConsumerHeavy1P8C")
+//  @GroupThreads(8)
+//  public Integer basketsSlackTailConsumerHeavy1P8CConsumer(BasketsSlackTailGroupState state,
+//                                                  ConsumerCounters counters) {
+//    return dequeueOnce(state.queue, counters);
+//  }
+//
+//
+//  @Benchmark
+//  @Group("basketsSlackTailConsumerHeavy1P16C")
+//  @GroupThreads(1)
+//  public void basketsSlackTailConsumerHeavy1P16CProducer(BasketsSlackTailGroupState state) {
+//    state.queue.enqueue(42);
+//  }
+//
+//  @Benchmark
+//  @Group("basketsSlackTailConsumerHeavy1P16C")
+//  @GroupThreads(16)
+//  public Integer basketsSlackTailConsumerHeavy1P16CConsumer(BasketsSlackTailGroupState state,
+//                                                   ConsumerCounters counters) {
+//    return dequeueOnce(state.queue, counters);
+//  }
 
 
   // =============================================================
@@ -653,6 +967,58 @@ public class BasketsQueueWorkloadBenchmark {
   }
 
 
+  // =============================================================
+  // BASKETS SLACK TAIL - CONSUMER HEAVY
+  // =============================================================
+
+  @Benchmark
+  @Group("basketsLinkStateConsumerHeavy1P4C")
+  @GroupThreads(1)
+  public void basketsLinkStateConsumerHeavy1P4CProducer(BasketsQueueLinkStateState state) {
+    state.queue.enqueue(42);
+  }
+
+  @Benchmark
+  @Group("basketsLinkStateConsumerHeavy1P4C")
+  @GroupThreads(4)
+  public Integer basketsLinkStateConsumerHeavy1P4CConsumer(BasketsQueueLinkStateState state,
+                                                           ConsumerCounters counters) {
+    return dequeueOnce(state.queue, counters);
+  }
+
+
+  @Benchmark
+  @Group("basketsLinkStateConsumerHeavy1P8C")
+  @GroupThreads(1)
+  public void basketsLinkStateConsumerHeavy1P8CProducer(BasketsQueueLinkStateState state) {
+    state.queue.enqueue(42);
+  }
+
+  @Benchmark
+  @Group("basketsLinkStateConsumerHeavy1P8C")
+  @GroupThreads(8)
+  public Integer basketsLinkStateConsumerHeavy1P8CConsumer(BasketsQueueLinkStateState state,
+                                                           ConsumerCounters counters) {
+    return dequeueOnce(state.queue, counters);
+  }
+
+
+  @Benchmark
+  @Group("basketsLinkStateConsumerHeavy1P16C")
+  @GroupThreads(1)
+  public void basketsLinkStateConsumerHeavy1P16CProducer(BasketsQueueLinkStateState state) {
+    state.queue.enqueue(42);
+  }
+
+  @Benchmark
+  @Group("basketsLinkStateConsumerHeavy1P16C")
+  @GroupThreads(16)
+  public Integer basketsLinkStateConsumerHeavy1P16CConsumer(BasketsQueueLinkStateState state,
+                                                            ConsumerCounters counters) {
+    return dequeueOnce(state.queue, counters);
+  }
+
+
   /*
    * -------------------------------------------------------------
    * BURSTY / GROUPED OPERATIONS
@@ -708,6 +1074,35 @@ public class BasketsQueueWorkloadBenchmark {
   }
 
 
+//  @State(Scope.Benchmark)
+//  public static class BasketsSlackTailBurstState {
+//
+//    BasketsQueueSlackTail<Integer> queue;
+//
+//    @Setup(Level.Iteration)
+//    public void setup() {
+//      queue = new BasketsQueueSlackTail<>(
+//          MAX_RETRY_ATTEMPTS,
+//          MAX_JUMPS
+//      );
+//    }
+//  }
+
+  @State(Scope.Benchmark)
+  public static class BasketsQueueLinkStateBurstState {
+
+    BasketsQueueLinkState<Integer> queue;
+
+    @Setup(Level.Iteration)
+    public void setup() {
+      queue = new BasketsQueueLinkState<>(
+          MAX_RETRY_ATTEMPTS,
+          MAX_JUMPS
+      );
+    }
+  }
+
+
   @State(Scope.Benchmark)
   public static class MichaelScottBurstState {
 
@@ -735,6 +1130,57 @@ public class BasketsQueueWorkloadBenchmark {
   @Benchmark
   public Integer basketsGrouped(
       BasketsBurstState queueState,
+      BurstState burstState,
+      ConsumerCounters counters) {
+
+    if (burstState.remaining == 0) {
+      burstState.remaining = burstState.nextBurst();
+      burstState.enqueuePhase = !burstState.enqueuePhase;
+    }
+
+    Integer result = null;
+
+    if (burstState.enqueuePhase) {
+      queueState.queue.enqueue(42);
+    } else {
+      result = queueState.queue.dequeue();
+      recordDequeueResult(result, counters);
+    }
+
+    burstState.remaining--;
+
+    return result;
+  }
+
+
+//  @Benchmark
+//  public Integer basketsSlackTailGrouped(
+//      BasketsSlackTailBurstState queueState,
+//      BurstState burstState,
+//      ConsumerCounters counters) {
+//
+//    if (burstState.remaining == 0) {
+//      burstState.remaining = burstState.nextBurst();
+//      burstState.enqueuePhase = !burstState.enqueuePhase;
+//    }
+//
+//    Integer result = null;
+//
+//    if (burstState.enqueuePhase) {
+//      queueState.queue.enqueue(42);
+//    } else {
+//      result = queueState.queue.dequeue();
+//      recordDequeueResult(result, counters);
+//    }
+//
+//    burstState.remaining--;
+//
+//    return result;
+//  }
+
+  @Benchmark
+  public Integer basketsLinkStateGrouped(
+      BasketsQueueLinkStateBurstState queueState,
       BurstState burstState,
       ConsumerCounters counters) {
 

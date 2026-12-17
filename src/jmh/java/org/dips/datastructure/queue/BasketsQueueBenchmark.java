@@ -34,6 +34,17 @@ public class BasketsQueueBenchmark {
     }
   }
 
+//  @State(Scope.Benchmark)
+//  public static class BasketsSlackTailState {
+//
+//    BasketsQueueSlackTail<Integer> queue;
+//
+//    @Setup(Level.Iteration)
+//    public void setup() {
+//      queue = new BasketsQueueSlackTail<>(16, 8);
+//    }
+//  }
+
   @State(Scope.Benchmark)
   public static class JdkState {
 
@@ -42,6 +53,17 @@ public class BasketsQueueBenchmark {
     @Setup(Level.Iteration)
     public void setup() {
       queue = new ConcurrentLinkedQueue<>();
+    }
+  }
+
+  @State(Scope.Benchmark)
+  public static class BasketsQueueLinkStateState {
+
+    BasketsQueueLinkState<Integer> queue;
+
+    @Setup(Level.Iteration)
+    public void setup() {
+      queue = new BasketsQueueLinkState<>(16, 8);
     }
   }
 
@@ -55,8 +77,18 @@ public class BasketsQueueBenchmark {
     state.queue.enqueue(42);
   }
 
+//  @Benchmark
+//  public void basketsSlackTail(BasketsSlackTailState state) {
+//    state.queue.enqueue(42);
+//  }
+
   @Benchmark
   public void concurrentLinkedQueue(JdkState state) {
     state.queue.offer(42);
+  }
+
+  @Benchmark
+  public void basketsQueueLinkState(BasketsQueueLinkStateState state) {
+    state.queue.enqueue(42);
   }
 }
